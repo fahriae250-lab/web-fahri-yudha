@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Shop - Belanja Seru & Murah!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff0050, #ff4081);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #ff0050;
+            box-shadow: 0 0 20px rgba(255,0,80,0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff0050, #ff4081);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255,0,80,0.4);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff1744;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: linear-gradient(45deg, #ff0050, #ff4081);
+            transform: translateY(-2px);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+            height: 2.5em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff0050;
+            margin-bottom: 0.5rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 0.9rem;
+        }
+
+        .seller-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, #00c851, #007e33);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Live Shopping */
+        .live-section {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.3s;
+            z-index: 1500;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-total {
+            padding: 1.5rem;
+            border-top: 2px solid #ff0050;
+            font-size: 1.2rem;
+            font-weight: bold;
+            position: sticky;
+            bottom: 0;
+            background: white;
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .payment-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .payment-method {
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background: white;
+        }
+
+        .payment-method:hover,
+        .payment-method.active {
+            border-color: #ff0050;
+            background: #fff5f8;
+            transform: translateY(-2px);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            color: #ff0050;
+            margin-bottom: 0.5rem;
+        }
+
+        .customer-info {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .payment-actions {
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff0050, #ff4081);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,0,80,0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 4000;
+        }
+
+        .success-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #00c851, #28a745);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .flash-sale {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(45deg, #ffeb3b, #ffc107);
+            color: #333;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" onclick="scrollToTop()">
+                <i class="fab fa-tiktok"></i> TikTok Shop
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Cari produk favoritmu..." onkeyup="searchProducts(this.value)">
+            </div>
+            <div class="header-icons">
+                <a href="#" class="icon-btn" title="Live">
+                    <i class="fas fa-video"></i>
+                </a>
+                <a href="#" class="icon-btn" title="Pesan">
+                    <i class="fas fa-comment"></i>
+                </a>
+                <a href="#" class="icon-btn" title="Keranjang" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="filterCategory('all')">Semua</button>
+            <button class="tab-btn" onclick="filterCategory('fashion')">Fashion</button>
+            <button class="tab-btn" onclick="filterCategory('elektronik')">Elektronik</button>
+            <button class="tab-btn" onclick="filterCategory('kecantikan')">Kecantikan</button>
+            <button class="tab-btn" onclick="filterCategory('rumah')">Rumah Tangga</button>
+            <button class="tab-btn" onclick="filterCategory('makanan')">Makanan</button>
+            <button class="tab-btn" onclick="filterCategory('olahraga')">Olahraga</button>
+        </div>
+
+        <!-- Live Shopping -->
+        <div class="live-section">
+            <div class="live-badge">
+                <i class="fas fa-circle" style="color: #ff0000; animation: blink 1s infinite;"></i>
+                LIVE SEKARANG!
+            </div>
+            <h2>🔥 FLASH SALE HARI INI!</h2>
+            <p>Diskon hingga 70% - Stok Terbatas!</p>
+            <button class="tab-btn" style="margin-top: 1rem; font-size: 1.1rem;" onclick="alert('🎥 Live shopping dimulai! Jangan sampai kehabisan!')">Tonton Live</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h3>
+            <button class="close-btn" onclick="toggleCart()" style="font-size: 1.5rem; background: none; border: none; cursor: pointer;">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+            <div style="font-size: 1.3rem; margin-bottom: 1rem;">Total: <span id="cartTotal">Rp 0</span></div>
+            <button class="btn btn-primary" onclick="openPaymentModal()" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                <i class="fas fa-credit-card"></i> Bayar Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div style="padding: 1.5rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                <h3 id="modalTitle"></h3>
+                <button class="close-btn" onclick="closeModal()" style="font-size: 1.5rem; background: none; border: none; cursor: pointer;">&times;</button>
+            </div>
+            <div style="padding: 1.5rem;">
+                <img id="modalImage" style="width: 100%; border-radius: 15px; margin-bottom: 1rem;">
+                <p id="modalDescription"></p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0;">
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #ff0050;" id="modalPrice"></div>
+                        <div style="color: #999; text-decoration: line-through;" id="modalOriginalPrice"></div>
+                    </div>
+                    <button class="btn btn-primary" onclick="addToCartFromModal()" style="padding: 0.8rem 2rem;">
+                        <i class="fas fa-shopping-cart"></i> Tambah Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h2><i class="fas fa-credit-card"></i> Pilih Metode Pembayaran</h2>
+                <p>Total: <span id="paymentTotal">Rp 0</span></p>
+            </div>
+            
+            <div class="payment-methods" id="paymentMethods">
+                <div class="payment-method active" data-method="gopay">
+                    <i class="fab fa-google-wallet"></i>
+                    <div>GoPay</div>
+                </div>
+                <div class="payment-method" data-method="shopeepay">
+                    <i class="fas fa-wallet"></i>
+                    <div>ShopeePay</div>
+                </div>
+                <div class="payment-method" data-method="dana">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div>DANA</div>
+                </div>
+                <div class="payment-method" data-method="bca">
+                    <i class="fas fa-university"></i>
+                    <div>Bank BCA</div>
+                </div>
+                <div class="payment-method" data-method="bni">
+                    <i class="fas fa-university"></i>
+                    <div>Bank BNI</div>
+                </div>
+                <div class="payment-method" data-method="cod">
+                    <i class="fas fa-truck"></i>
+                    <div>Bayar di Tempat</div>
+                </div>
+            </div>
+
+            <div class="customer-info">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="customerName" placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label>No. HP</label>
+                    <input type="tel" id="customerPhone" placeholder="08xxxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>Alamat Lengkap</label>
+                    <textarea id="customerAddress" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+                </div>
+            </div>
+
+            <div class="payment-actions">
+                <button class="btn btn-secondary" onclick="closePaymentModal()">Batal</button>
+                <button class="btn btn-primary" onclick="processPayment()">
+                    <i class="fas fa-check"></i> Konfirmasi Pembayaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <i class="fas fa-check-circle" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+            <h2>Pembayaran Berhasil!</h2>
+            <p>Pesanan Anda telah dikonfirmasi. Silakan tunggu kurir untuk pengiriman.</p>
+            <p><strong>ID Transaksi: #TTK</strong><span id="transactionId"></span></p>
+            <button class="btn btn-primary" onclick="completeOrder()" style="margin-top: 1.5rem; padding: 1rem 2rem; font-size: 1.1rem;">
+                Kembali ke Beranda
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 30+ PRODUCTS DATA - FULL CATEGORIES
+        const products = [
+            // FASHION (8 products)
+            {
+                id: 1, title: "Sepatu Sneakers Air Premium", price: 159000, originalPrice: 299000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcqI_qAy8fTnGRooResgVVY3ugGfuBdWExzA&s", category: "fashion", rating: 4.9, seller: "Sneaker Official", flashSale: true
+            },
+            {
+                id: 2, title: "Dress Wanita Floral Summer", price: 129000, originalPrice: 249000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0-3H2lUp_-d7T2S7k3jV7gXQvyc8JKdaiig&s", category: "fashion", rating: 4.8, seller: "Fashion House"
+            },
+            {
+                id: 3, title: "Kaos Oversize Streetwear", price: 99000, image: "https://down-id.img.susercontent.com/file/id-11134207-7ra0n-mdh43u0mzxgv19", category: "fashion", rating: 4.7, seller: "Urban Wear"
+            },
+            {
+                id: 4, title: "Celana Jeans Slim Fit", price: 199000, originalPrice: 349000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOEQNdYkh0H3vn1Aa5jT8Cq59rFeU0j5UetQ&s", category: "fashion", rating: 4.9, seller: "Denim Factory"
+            },
+            {
+                id: 5, title: "Hijab Instan Premium", price: 89000, image: "data:image/jpeg;base64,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", category: "fashion", rating: 4.8, seller: "Hijab Collection"
+            },
+            {
+                id: 6, title: "Jam Tangan Couple", price: 249000, originalPrice: 399000, image: "data:image/jpeg;base64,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", category: "fashion", rating: 4.9, seller: "Watch Store"
+            },
+            {
+                id: 7, title: "Tas Selempang Pria", price: 179000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSaswekyL2CDs9ugsUOV4VptLjcvfQMO4XPQ&s", category: "fashion", rating: 4.7, seller: "Bag Collection"
+            },
+            {
+                id: 8, title: "Sandal Jepit Premium", price: 59000, originalPrice: 129000, image: "https://down-id.img.susercontent.com/file/id-11134207-8224w-mgcxy7y6rg22d7", category: "fashion", rating: 4.6, seller: "Footwear Shop"
+            },
+
+            // ELEKTRONIK (7 products)
+            {
+                id: 9, title: "Headphone TWS Pro Max", price: 249000, originalPrice: 499000, image: "https://image.made-in-china.com/318f0j00BENUneAslIgV/P9-Wireless-Blue-Tooth-Headphones-With-Microphone-Noise-Canceling-Tws-Earbuds-Gaming-Headset-Stereo-mp4.webp", category: "elektronik", rating: 4.8, seller: "Tech Official", flashSale: true
+            },
+            {
+                id: 10, title: "Smartwatch Fitness GPS", price: 399000, originalPrice: 699000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb8CmYHjveBcHZswy-ZA1c9CmoSVQa4j1suA&s", category: "elektronik", rating: 4.9, seller: "Gadget Store"
+            },
+            {
+                id: 11, title: "Powerbank 20000mAh Fast", price: 149000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9XVJqBij1B6fvU9uNdy99rWOtXkvqQsv3aw&s", category: "elektronik", rating: 4.7, seller: "Power Solution"
+            },
+            {
+                id: 12, title: "Kabel Charger Type-C", price: 29000, originalPrice: 69000, image: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/98/MTA-131770717/a_kabel_data_fast_charging_cas_casan_type_c_micro_usb_charger_hp_android_full00_00F4B6D9-19C4-46DF-AFB4-902CBB830073.jpg", category: "elektronik", rating: 4.8, seller: "Cable Shop"
+            },
+            {
+                id: 13, title: "Speaker Bluetooth Mini", price: 199000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNe4ZNX8LvJPN7GqM1BQQ-gLzqNNU2ggZWpg&s", category: "elektronik", rating: 4.7, seller: "Audio Pro"
+            },
+            {
+                id: 14, title: "Tripod HP Multifungsi", price: 89000, originalPrice: 179000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2giFrG6rj_Ukd7AaXBW_YGU9Omfwu6HqRnw&s", category: "elektronik", rating: 4.9, seller: "Camera Gear"
+            },
+            {
+                id: 15, title: "Mouse Wireless Gaming", price: 129000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE9sWVJRz3Zb6WiDGKuGea2XnyT7aVg2mTJw&s", category: "elektronik", rating: 4.8, seller: "Gaming Store"
+            },
+
+            // KECANTIKAN (6 products)
+            {
+                id: 16, title: "Lipstik Matte 12 Warna", price: 89000, originalPrice: 179000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpXzIV6fcoxeY0Rj7mFnQvfxvMxOoGE0wjPA&s", category: "kecantikan", rating: 4.9, seller: "Beauty Official", flashSale: true
+            },
+            {
+                id: 17, title: "Serum Vitamin C 30ml", price: 149000, image: "https://d2qjkwm11akmwu.cloudfront.net/products/429190_2-12-2022_16-54-15.webp", category: "kecantikan", rating: 4.9, seller: "Skincare Pro"
+            },
+            {
+                id: 18, title: "Masker Wajah 10pcs", price: 59000, originalPrice: 129000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmdhHsdtIfQRH2hl_wHByKJWPDsaa8p-1mOg&s", category: "kecantikan", rating: 4.8, seller: "Mask Collection"
+            },
+            {
+                id: 19, title: "Parfum 50ml Long Lasting", price: 199000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpMajdSitL61grYiQKye4P7DzFgVLyKPNclw&s", category: "kecantikan", rating: 4.7, seller: "Fragrance Shop"
+            },
+            {
+                id: 20, title: "Eyeliner Waterproof", price: 69000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk2OirbeCAkkYKQCRkf_UbDYRO8tQbK2Gw_g&s", category: "kecantikan", rating: 4.8, seller: "Makeup Store"
+            },
+            {
+                id: 21, title: "Sunscreen SPF 50", price: 129000, originalPrice: 219000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuF1takoG5Y1Gp-TkTFiJtl8f7vQFb2liPug&s", category: "kecantikan", rating: 4.9, seller: "Sun Protection"
+            },
+
+            // RUMAH TANGGA (6 products)
+            {
+                id: 22, title: "Panci Anti Lengket Set", price: 249000, originalPrice: 449000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7_2KgERoPRCrgzKjL2B9xhSpqVVj4fGoiyA&s", category: "rumah", rating: 4.8, seller: "Kitchen Pro", flashSale: true
+            },
+            {
+                id: 23, title: "Sikat Pembersih Multifungsi", price: 29000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEHK1fiA39KA-uqWQT2KJcxmyvGYyclsp_hQ&s", category: "rumah", rating: 4.7, seller: "Cleaning Store"
+            },
+            {
+                id: 24, title: "Sponge Pembersih Premium", price: 19000, originalPrice: 39000, image: "https://down-id.img.susercontent.com/file/1c02eaddc228a55ce67bd39d7d646c72", category: "rumah", rating: 4.6, seller: "Home Care"
+            },
+            {
+                id: 25, title: "Gorden Minimalis 3x2.5m", price: 399000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwsdVVDEaY0CYsby_bMEk1SpTF3CBlDu2tpg&s", category: "rumah", rating: 4.9, seller: "Interior Shop"
+            },
+            {
+                id: 26, title: "Sprei Katun Jepang", price: 199000, originalPrice: 349000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC3Ca1Pzd0iTznRquadHO0qasJ-5i5XuRn-g&s", category: "rumah", rating: 4.8, seller: "Bedding Store"
+            },
+            {
+                id: 27, title: "Vacuum Cleaner Mini", price: 299000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpX8bjg9EKuaqJvH00XzUiYT6baWYr-vmHsA&s", category: "rumah", rating: 4.7, seller: "Home Appliance"
+            },
+
+            // MAKANAN & OLAHRAGA (5 products)
+            {
+                id: 28, title: "Snack Pedas Level 10", price: 25000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjefznusMVlddZPxLaitNndXCAl8dLWR5IMg&s", category: "makanan", rating: 4.6, seller: "Snack Corner"
+            },
+            {
+                id: 29, title: "Protein Bar 12pcs", price: 149000, image: "https://nutrimart.co.id/cdn/shop/products/untitled_design_9_1.jpg?v=1710749534", category: "olahraga", rating: 4.8, seller: "Fitness Food"
+            },
+            {
+                id: 30, title: "Matras Yoga Premium", price: 199000, originalPrice: 349000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTwuSx3Pli0TqHLPghajlSqGE2IXr7sOc2Qg&s", category: "olahraga", rating: 4.9, seller: "Yoga Shop", flashSale: true
+            },
+            {
+                id: 31, title: "Dumbell 5kg Couple", price: 299000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLo3m4ABmfrvu_aoL0o0mkTGtqn46BS63MFA&s", category: "olahraga", rating: 4.8, seller: "Fitness Gear"
+            },
+            {
+                id: 32, title: "Botol Minum Sport 1L", price: 79000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVUNO3Fn7Wbc_auWoi4PGjEO71D2jcU8PDAQ&s", category: "olahraga", rating: 4.7, seller: "Sport Equipment"
+            }
+        ];
+
+        let cart = [];
+        let filteredProducts = [...products];
+        let selectedPaymentMethod = 'gopay';
+        let transactionId = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateCartCount();
+        });
+
+        // Render Products
+        function renderProducts(productsToRender = filteredProducts) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = productsToRender.map(product => `
+                <div class="product-card" data-product-id="${product.id}" onclick="openModal(${product.id})">
+                    ${product.flashSale ? '<div class="flash-sale">FLASH SALE</div>' : ''}
+                    <div class="seller-badge">${product.seller}</div>
+                    <img src="${product.image}" alt="${product.title}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-price">
+                            Rp ${product.price.toLocaleString()}
+                            ${product.originalPrice ? `<span class="original-price">Rp ${product.originalPrice.toLocaleString()}</span>` : ''}
+                        </div>
+                        <div class="product-rating">
+                            <div class="stars">${'★'.repeat(Math.floor(product.rating)).padEnd(5, '☆')}</div>
+                            (${product.rating})
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Category
+        function filterCategory(category) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (category === 'all') {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(p => p.category === category);
+            }
+            renderProducts();
+        }
+
+        // Search Products
+        function searchProducts(query) {
+            if (query.length === 0) {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(p => 
+                    p.title.toLowerCase().includes(query.toLowerCase())
+                );
+            }
+            renderProducts();
+        }
+
+        // Modal Functions
+        function openModal(productId) {
+            const product = products.find(p => p.id === productId);
+            document.getElementById('modalTitle').textContent = product.title;
+            document.getElementById('modalTitle').dataset.productId = product.id;
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalPrice').textContent = `Rp ${product.price.toLocaleString()}`;
+            document.getElementById('modalOriginalPrice').textContent = product.originalPrice ? `Rp ${product.originalPrice.toLocaleString()}` : '';
+            document.getElementById('modalDescription').textContent = `Produk berkualitas premium dari ${product.seller}. Rating ${product.rating}/5 ⭐`;
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Cart Functions
+        function addToCartFromModal() {
+            const productId = parseInt(document.getElementById('modalTitle').dataset.productId);
+            const product = products.find(p => p.id === productId);
+            addToCart(product);
+            closeModal();
+        }
+
+        function addToCart(product) {
+            const existingItem = cart.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            updateCart();
+            // alert('✅ Ditambahkan ke keranjang!');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function updateCart() {
+            updateCartCount();
+            renderCartItems();
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function renderCartItems() {
+            const cartItems = document.getElementById('cartItems');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartItems.innerHTML = cart.length === 0 ? 
+                '<p style="text-align: center; color: #999; padding: 3rem 1rem; font-size: 1.1rem;">Keranjang kosong 😔<br><small>Tambahkan produk untuk memulai belanja</small></p>' :
+                cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div style="flex: 1;">
+                            <h4>${item.title}</h4>
+                            <p style="color: #ff0050; font-weight: bold;">Rp ${item.price.toLocaleString()}</p>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" onclick="changeQuantity(${item.id}, -1)">-</button>
+                                <span style="font-weight: bold; min-width: 20px; text-align: center;">${item.quantity}</span>
+                                <button class="qty-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                                <span style="margin-left: auto; font-weight: bold; color: #ff0050;">
+                                    Rp ${(item.price * item.quantity).toLocaleString()}
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" style="background: #ff4444; color: white; border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 1.1rem;">×</button>
+                    </div>
+                `).join('');
+            
+            document.getElementById('cartTotal').textContent = `Rp ${total.toLocaleString()}`;
+        }
+
+        function changeQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Payment Functions
+        function openPaymentModal() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong! Tambahkan produk terlebih dahulu.');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('paymentTotal').textContent = `Rp ${total.toLocaleString()}`;
+            document.getElementById('paymentModal').style.display = 'block';
+            toggleCart(); // Close cart
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        // Payment Method Selection
+        document.getElementById('paymentMethods').addEventListener('click', function(e) {
+            if (e.target.closest('.payment-method')) {
+                document.querySelectorAll('.payment-method').forEach(method => method.classList.remove('active'));
+                e.target.closest('.payment-method').classList.add('active');
+                selectedPaymentMethod = e.target.closest('.payment-method').dataset.method;
+            }
+        });
+
+        function processPayment() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+
+            if (!name || !phone || !address) {
+                alert('⚠️ Mohon lengkapi data pelanggan!');
+                return;
+            }
+
+            if (!/08[0-9]{8,12}/.test(phone)) {
+                alert('⚠️ Format nomor HP tidak valid!');
+                return;
+            }
+
+            // Generate transaction ID
+            transactionId = 'TTK' + Date.now().toString().slice(-6);
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                closePaymentModal();
+                showSuccessModal();
+            }, 1500);
+        }
+
+        function showSuccessModal() {
+            document.getElementById('transactionId').textContent = transactionId;
+            document.getElementById('successModal').style.display = 'block';
+        }
+
+        function completeOrder() {
+            document.getElementById('successModal').style.display = 'none';
+            cart = [];
+            updateCart();
+            scrollToTop();
+            alert(`🎉 Pesanan berhasil! ID Transaksi: ${transactionId}\nTerima kasih telah berbelanja di TikTok Shop!`);
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const productModal = document.getElementById('productModal');
+            const paymentModal = document.getElementById('paymentModal');
+            const successModal = document.getElementById('successModal');
+            const cartSidebar = document.getElementById('cartSidebar');
+            
+            if (event.target === productModal) closeModal();
+            if (event.target === paymentModal) closePaymentModal();
+            if (event.target === successModal) completeOrder();
+            if (event.target === cartSidebar) toggleCart();
+        }
+    </script>
+</body>
+</html>
